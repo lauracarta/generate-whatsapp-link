@@ -5,7 +5,7 @@
  * - If the input starts with "+", strip all non-digits and use as-is (international).
  * - Otherwise strip non-digits, drop leading zeros, and if the result is ≤11 digits
  *   prepend countryCode (assumed missing).
- * - Returns null when the final digit count falls outside 8–15 (E.164 range).
+ * - Returns null when the final digit count falls outside 8-15 (E.164 range).
  */
 export function normalizeNumber(phoneNumber: string, countryCode: string): string | null {
   const trimmed = phoneNumber.trim();
