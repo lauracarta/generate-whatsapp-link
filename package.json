@@ -2,7 +2,7 @@
   "$schema": "https://www.raycast.com/schemas/extension.json",
   "name": "generate-whatsapp-link",
   "title": "Generate WhatsApp Link",
-  "description": "Type or paste any phone number (local, international, or formatted) and instantly open a WhatsApp chat without saving the contact. Handles country codes, strips formatting, and copies the wa.me link to clipboard.",
+  "description": "Open a WhatsApp chat with any phone number without saving the contact, and copy the wa.me link.",
   "icon": "extension-icon.png",
   "author": "laura_carta",
   "platforms": [
@@ -19,6 +19,7 @@
       "title": "Default Country Code",
       "description": "Your country calling code (digits only, no +). Used to complete local numbers that have no country code. Example: 55 for Brazil, 1 for USA/Canada, 44 for UK.",
       "type": "textfield",
+      "placeholder": "55",
       "required": true
     }
   ],
@@ -31,14 +32,14 @@
     }
   ],
   "dependencies": {
-    "@raycast/api": "^1.104.19",
-    "@raycast/utils": "^1.17.0"
+    "@raycast/api": "^2.15.0",
+    "@raycast/utils": "^2.3.3"
   },
   "devDependencies": {
-    "@raycast/eslint-config": "^2.0.4",
+    "@raycast/eslint-config": "^2.2.0",
     "@types/jest": "^30.0.0",
-    "@types/node": "22.19.17",
-    "@types/react": "19.0.10",
+    "@types/node": "26.6.5",
+    "@types/react": "19.3.0",
     "eslint": "^9.22.0",
     "jest": "^30.4.2",
     "prettier": "^3.5.3",

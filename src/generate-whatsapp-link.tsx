@@ -1,4 +1,4 @@
-import { Form, ActionPanel, Action, Icon, getPreferenceValues, Clipboard, open, showHUD } from "@raycast/api";
+import { Form, ActionPanel, Action, Icon, Keyboard, getPreferenceValues, Clipboard, open, showHUD } from "@raycast/api";
 import { useState } from "react";
 import { normalizeNumber, buildWhatsAppUrl } from "./normalizeNumber";
 
@@ -238,17 +238,20 @@ export default function Command() {
     <Form
       actions={
         <ActionPanel>
-          <Action.SubmitForm title="Open WhatsApp" onSubmit={handleOpen} />
+          <Action.SubmitForm title="Open WhatsApp" icon={Icon.Message} onSubmit={handleOpen} />
           <Action
             title="Copy WhatsApp Link"
             icon={Icon.Link}
-            shortcut={{ modifiers: ["cmd", "shift"], key: "c" }}
+            shortcut={Keyboard.Shortcut.Common.Copy}
             onAction={handleCopyLink}
           />
           <Action
             title="Copy Phone Number"
             icon={Icon.Phone}
-            shortcut={{ modifiers: ["cmd", "shift"], key: "n" }}
+            shortcut={{
+              macOS: { modifiers: ["cmd", "shift"], key: "n" },
+              Windows: { modifiers: ["ctrl", "shift"], key: "n" },
+            }}
             onAction={handleCopyNumber}
           />
         </ActionPanel>
